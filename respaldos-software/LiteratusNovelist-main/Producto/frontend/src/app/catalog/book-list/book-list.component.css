@@ -1886,10 +1886,22 @@
    por pantalla).
    ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 640px) {
+  /* nowrap: con flex-wrap: wrap cada línea toma el ancho de su hijo más ancho, así que la fila de
+     filtros medía todo su contenido (566px en un celular de 375px), no tenía nada que desplazar y
+     el resto quedaba recortado por el borde de la página. */
   .sub-toolbar {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 12px;
+  }
+  /* Las categorías se deslizan de borde a borde de la pantalla, como los filtros: así se nota que
+     hay más a los lados (antes se cortaban 10px antes del borde, como si chocaran con un muro). */
+  .genres-scroll-container {
+    margin: 0 -10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    overscroll-behavior-x: contain;
   }
   .quick-chips-wrapper {
     flex-wrap: nowrap;
