@@ -744,6 +744,35 @@ app-dashboard-layout :is(.alert-success, .success-message) {
   box-shadow: none;
 }
 
+/* "Crear cuenta" (registro): botón blanco como "Iniciar sesión", solo en los temas oscuros
+   (predeterminado, alto contraste oscuro y neón). Los temas claros conservan su .glass-btn. */
+html:not([data-theme]) .register-submit,
+[data-theme="high-contrast-dark"] .register-submit,
+[data-theme="neon"] .register-submit {
+  background: #ffffff;
+  color: #0b1120;
+  font-weight: 700;
+  border: 1px solid #ffffff;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+}
+html:not([data-theme]) .register-submit:hover:not(:disabled),
+[data-theme="high-contrast-dark"] .register-submit:hover:not(:disabled),
+[data-theme="neon"] .register-submit:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme]) .register-submit:disabled,
+[data-theme="high-contrast-dark"] .register-submit:disabled,
+[data-theme="neon"] .register-submit:disabled {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: transparent;
+  color: #64748b;
+  box-shadow: none;
+  cursor: progress;
+}
+
 /* Mobile Tweak - Full width layout for nativeness */
 .container {
   max-width: 100vw;

@@ -65,8 +65,8 @@ export class AppComponent implements OnInit, OnDestroy {
   isSendaMap = /^\/learn\/?(?:[?#]|$)/.test(this.router.url);
   /** Un encuentro abierto (/encuentro/:id) también: solo se desplazan sus mensajes. */
   isEncounterChat = /^\/encuentro\/[^/?#]+/.test(this.router.url);
-  /** Iniciar sesión cabe en una pantalla bajo el encabezado: sin pie de página ni scroll. */
-  isLoginPage = /^\/login\/?(?:[?#]|$)/.test(this.router.url);
+  /** Iniciar sesión y registrarse caben en una pantalla bajo el encabezado: sin pie de página ni scroll. */
+  isAuthPage = /^\/(?:login|register)\/?(?:[?#]|$)/.test(this.router.url);
   /** Partida de La Senda en modo concentración: sin header ni asistente (tapaba la bandeja). */
   isPlayingLevel = false;
   isNavBubblesHidden = false;
@@ -178,7 +178,7 @@ export class AppComponent implements OnInit, OnDestroy {
         if (!this.isTavernHall) this.tavernSearchOpen = false;
         this.isSendaMap = /^\/learn\/?(?:[?#]|$)/.test(url);
         this.isEncounterChat = /^\/encuentro\/[^/?#]+/.test(url);
-        this.isLoginPage = /^\/login\/?(?:[?#]|$)/.test(url);
+        this.isAuthPage = /^\/(?:login|register)\/?(?:[?#]|$)/.test(url);
         this.isPlayingLevel = url.startsWith('/learn/play') || url.startsWith('/learn/skip');
         // La barra inferior (celular) se muestra donde se ve el encabezado de la tienda.
         document.body.classList.toggle('has-bottom-nav', !this.isDashboard && !this.isPlayingLevel);

@@ -236,7 +236,7 @@
 </header>
 
 <!-- ═══ SITE BODY: Contenido a ancho completo ═══ -->
-<div class="site-body" *ngIf="!isDashboard" [class.with-bottom-nav]="!isPlayingLevel" [class.tavern-mobile-body]="isTavernHall" [class.login-body]="isLoginPage">
+<div class="site-body" *ngIf="!isDashboard" [class.with-bottom-nav]="!isPlayingLevel" [class.tavern-mobile-body]="isTavernHall" [class.auth-body]="isAuthPage">
   <div class="site-content">
     <!-- DEBUGGING: Global Error Banner -->
     <div *ngIf="globalError" style="background: red; color: white; padding: 20px; font-weight: bold; z-index: 9999; position: relative;">
@@ -248,7 +248,7 @@
       <router-outlet #outlet="outlet"></router-outlet>
     </main>
 
-    <app-footer *ngIf="!isTavernHall && !isSendaMap && !isEncounterChat && !isLoginPage"></app-footer>
+    <app-footer *ngIf="!isTavernHall && !isSendaMap && !isEncounterChat && !isAuthPage"></app-footer>
   </div>
 </div>
 

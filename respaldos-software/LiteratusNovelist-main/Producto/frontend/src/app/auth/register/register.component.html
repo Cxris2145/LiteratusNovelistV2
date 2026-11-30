@@ -21,7 +21,7 @@
     <form *ngIf="!pendingEmail" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       
       <div class="form-group">
-        <label for="register-username">Nombre de Usuario</label>
+        <label for="register-username">Nombre de usuario</label>
         <input id="register-username" name="username" type="text"
                autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="150"
                class="glass-input" 
@@ -34,7 +34,7 @@
       </div>
 
       <div class="form-group">
-        <label for="register-email">Tu Correo Electrónico</label>
+        <label for="register-email">Correo electrónico</label>
         <input id="register-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"
                class="glass-input" 
                [ngClass]="{'is-invalid': f['email'].touched && f['email'].invalid}"
@@ -43,7 +43,7 @@
         <div class="validation-error" *ngIf="f['email'].touched && f['email'].invalid">Introduce un correo electrónico válido.</div>
       </div>
 
-      <div class="form-group">
+      <div class="form-group birth-group">
         <label for="register-birth-date">Fecha de nacimiento</label>
         <input id="register-birth-date" name="birth_date" type="date" autocomplete="bday"
                class="glass-input"
@@ -76,7 +76,7 @@
       </div>
 
       <div class="form-group">
-        <label for="register-confirm-password">Confirmar Contraseña</label>
+        <label for="register-confirm-password">Confirmar contraseña</label>
         <div style="position: relative;">
           <input id="register-confirm-password" name="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" autocomplete="new-password"
                  class="glass-input" 
@@ -99,7 +99,7 @@
         {{ successMsg }}
       </div>
 
-      <button type="submit" class="glass-btn" [disabled]="isLoading">
+      <button type="submit" class="glass-btn register-submit" [disabled]="isLoading">
         {{ isLoading ? 'Creando cuenta...' : 'Crear cuenta' }}
       </button>
 

@@ -1,10 +1,13 @@
+/* Ocupa justo la pantalla bajo el encabezado (--navbar-h lo mide AppComponent) y, en el celular,
+   sobre la barra inferior. /register no lleva pie de página (AppComponent.isAuthPage). */
 .auth-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 80px);
-  min-height: calc(100svh - 80px);
-  padding: 20px;
+  min-height: calc(100vh - var(--navbar-h, 80px) - var(--bottom-nav-h, 0px));
+  min-height: calc(100svh - var(--navbar-h, 80px) - var(--bottom-nav-h, 0px));
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .login-box {
@@ -35,10 +38,11 @@
   margin-bottom: 30px;
 }
 
-/* Control parental: la cuenta del hijo la crea el tutor desde la suya */
+/* Control parental: la cuenta del hijo la crea el tutor desde la suya.
+   Superficie apenas aclarada con borde dorado (el naranja translúcido se veía gris sobre el azul). */
 .register-parental-hint {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   margin: -14px 0 26px;
   padding: 12px 14px;
@@ -47,7 +51,8 @@
   line-height: 1.45;
   text-align: left;
   color: var(--text-muted);
-  background: var(--color-accent-soft);
+  background: color-mix(in srgb, var(--color-text-primary, #fff) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent, #FFB353) 24%, transparent);
 }
 
 .register-parental-hint .material-symbols-rounded {
@@ -145,3 +150,80 @@
   text-decoration: none;
   box-sizing: border-box;
 }
+
+/* ── Escritorio: formulario a dos columnas para caber sin scroll ──────────────────────────
+   Usuario | Correo · Fecha de nacimiento con su nota al lado · Contraseña | Confirmar.
+   El orden del DOM (y del tabulador) no cambia. */
+@media (min-width: 900px) {
+  .login-box {
+    max-width: 720px;
+    padding: 32px 40px;
+  }
+  .login-box h2 { font-size: 2rem; }
+  .subtitle { margin-bottom: 26px; }
+  .register-parental-hint { margin-bottom: 22px; }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  form > :not(.form-group) { grid-column: 1 / -1; }
+  .form-group { margin-bottom: 16px; }
+
+  .birth-group {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  .birth-group > * { grid-column: 1; }
+  /* La nota queda alineada con el campo de fecha (no con su etiqueta), marcada con un filete dorado. */
+  .birth-group .field-note {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 2px solid color-mix(in srgb, var(--color-accent, #FFB353) 55%, transparent);
+    line-height: 1.45;
+  }
+
+  .register-submit { margin-top: 4px; }
+  .footer-link { margin-top: 18px; }
+}
+
+/* Pantallas bajas (laptops de 768px): la tarjeta se compacta para seguir cabiendo. */
+@media (min-width: 900px) and (max-height: 860px) {
+  .auth-wrapper { padding: 10px 16px; }
+  .login-box { padding: 22px 40px; }
+  .login-box h2 { font-size: 1.75rem; }
+  .subtitle { margin-bottom: 22px; }
+  .register-parental-hint { margin-bottom: 14px; padding: 9px 14px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { margin-bottom: 6px; }
+  .footer-link { margin-top: 14px; }
+}
+
+/* ── Celular y tablet: una columna más compacta (menos relleno, título y espacios menores) ── */
+@media (max-width: 899px) {
+  .auth-wrapper { padding: 12px; }
+  .login-box { padding: 26px 20px 22px; }
+  .login-box h2 { font-size: 1.8rem; }
+  .subtitle { font-size: 0.88rem; margin-bottom: 18px; }
+  .register-parental-hint {
+    margin: -2px 0 20px;
+    padding: 10px 12px;
+    gap: 9px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .register-parental-hint .material-symbols-rounded { font-size: 18px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { margin-bottom: 6px; font-size: 0.86rem; }
+  .field-note { font-size: 0.76rem; line-height: 1.4; }
+  .footer-link { margin-top: 16px; font-size: 0.9rem; }
+}
+
+/* El botón "Crear cuenta" blanco (.register-submit) vive en styles.css: solo aplica a los temas
+   oscuros y los claros conservan su .glass-btn, sin replicar aquí cada estado de cada tema. */

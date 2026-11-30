@@ -1852,13 +1852,13 @@
     --bottom-nav-h: 0px;
   }
 }
-/* Iniciar sesión cabe en una pantalla: sin los rellenos de seguridad del botón flotante (88px en
+/* Iniciar sesión y registrarse: sin los rellenos de seguridad del botón flotante (88px en
    .site-content y en <main>, styles.css). La tarjeta se centra entre el encabezado y la barra inferior. */
 @media (max-width: 768px) {
-  .login-body { min-height: 0; }
-  .login-body > .site-content,
-  .login-body .site-content > main.container:not(.dashboard-mode) { padding-bottom: 0; }
-  .login-body .site-content > main.container:not(.dashboard-mode) { min-height: 0; }
+  .auth-body { min-height: 0; }
+  .auth-body > .site-content,
+  .auth-body .site-content > main.container:not(.dashboard-mode) { padding-bottom: 0; }
+  .auth-body .site-content > main.container:not(.dashboard-mode) { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .main-header.glass-navbar,
