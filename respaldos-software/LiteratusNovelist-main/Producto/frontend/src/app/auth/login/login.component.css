@@ -1,9 +1,14 @@
+/* Ocupa justo la pantalla bajo el encabezado (--navbar-h lo mide AppComponent; mide ~180px con
+   sus dos filas) y, en el celular, sobre la barra inferior (--bottom-nav-h). Sin pie de página
+   en /login, la tarjeta queda centrada y sin scroll. */
 .auth-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 80px);
-  min-height: calc(100svh - 80px); /* Height minus navbar */
+  min-height: calc(100vh - var(--navbar-h, 80px) - var(--bottom-nav-h, 0px));
+  min-height: calc(100svh - var(--navbar-h, 80px) - var(--bottom-nav-h, 0px));
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .login-box {
@@ -82,18 +87,129 @@
   color: var(--text-muted);
 }
 
-.footer-link a {
-  color: var(--color-primary-text);
+/* ── "Regístrate gratis": cápsula dorada animada ──────────────────────────────
+   Entra con un leve ascenso, un brillo recorre el texto cada pocos segundos y la chispa
+   titila. Al pasar el mouse (o con el foco del teclado) la cápsula brilla y la flecha avanza. */
+/* En una línea cuando cabe (escritorio); en el celular la cápsula baja bajo la pregunta. */
+.register-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 20px;
+  animation: register-cta-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.register-cta-question {
+  font-size: 0.85rem;
+}
+
+/* Dorado de la marca (--color-accent: el mismo del botón "Sé parte de Literatus" y de la lupa). */
+.register-cta-link {
+  --cta-gold: var(--color-accent, #FFB353);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cta-gold) 45%, transparent);
+  background: color-mix(in srgb, var(--cta-gold) 8%, transparent);
+  color: var(--cta-gold);
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s;
+  isolation: isolate;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* En los temas claros el dorado no contrasta sobre el fondo: usa el color de texto del tema. */
+:host-context([data-theme="light-gallery"]) .register-cta-link,
+:host-context([data-theme="high-contrast-light"]) .register-cta-link,
+:host-context([data-theme="sepia"]) .register-cta-link {
+  --cta-gold: var(--color-primary-text);
+}
+
+/* Halo que respira despacio alrededor de la cápsula. */
+.register-cta-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta-gold) 35%, transparent);
+  animation: register-cta-pulse 3.2s ease-out 1.2s infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.register-cta-text {
+  background: linear-gradient(100deg, var(--cta-gold) 0%, var(--cta-gold) 40%, #fff 50%, var(--cta-gold) 60%, var(--cta-gold) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: register-cta-shine 4.5s ease-in-out 1s infinite;
+}
+
+.register-cta-spark {
+  flex-shrink: 0;
+  animation: register-cta-twinkle 2.6s ease-in-out infinite;
+}
+
+.register-cta-arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.register-cta-link:focus-visible {
+  outline: 2px solid var(--cta-gold);
+  outline-offset: 3px;
+}
+
+.register-cta-link:active {
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .footer-link a:hover {
-    text-decoration: underline;
-    color: white;
+  .register-cta-link:hover {
+    transform: translateY(-1px);
+    border-color: var(--cta-gold);
+    background: color-mix(in srgb, var(--cta-gold) 16%, transparent);
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--cta-gold) 30%, transparent);
   }
+  .register-cta-link:hover .register-cta-arrow { transform: translateX(4px); }
+  .register-cta-link:hover .register-cta-spark { animation-duration: 0.9s; }
+}
+.register-cta-link:focus-visible .register-cta-arrow { transform: translateX(4px); }
+
+@keyframes register-cta-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes register-cta-shine {
+  0%, 55%  { background-position: 100% 0; }
+  100%     { background-position: 0% 0; }
+}
+
+@keyframes register-cta-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50%      { transform: scale(1.18) rotate(18deg); opacity: 1; }
+}
+
+@keyframes register-cta-pulse {
+  0%        { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta-gold) 35%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-cta,
+  .register-cta-link::before,
+  .register-cta-text,
+  .register-cta-spark { animation: none; }
+  .register-cta-link,
+  .register-cta-arrow { transition: none; }
 }
 
 .forgot-password-container {
@@ -118,24 +234,50 @@
   color: #fff;
 }
 
+/* Botón principal blanco: destaca sobre la tarjeta azul oscura. */
 .primary-login-btn {
-  background: linear-gradient(135deg, var(--color-primary, #d4af37), color-mix(in srgb, var(--color-primary, #d4af37) 80%, #000)) !important;
+  background: #ffffff !important;
   color: #0b1120 !important;
   font-weight: 700 !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18) !important;
 }
 
 .primary-login-btn:hover:not(:disabled) {
-  background: var(--color-primary, #d4af37) !important;
+  background: #f1f5f9 !important;
   color: #000 !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.3) !important;
 }
 
+/* Desactivado (formulario vacío): sigue viéndose blanco; el texto gris indica que falta completar. */
 .primary-login-btn:disabled {
-  opacity: 0.6;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: transparent !important;
+  color: #64748b !important;
   box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+/* En los temas claros el blanco se perdería sobre el fondo: conserva el color del tema. */
+:host-context([data-theme="light-gallery"]) .primary-login-btn,
+:host-context([data-theme="high-contrast-light"]) .primary-login-btn,
+:host-context([data-theme="sepia"]) .primary-login-btn {
+  background: linear-gradient(135deg, var(--color-primary, #d4af37), color-mix(in srgb, var(--color-primary, #d4af37) 80%, #000)) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+:host-context([data-theme="light-gallery"]) .primary-login-btn:hover:not(:disabled),
+:host-context([data-theme="high-contrast-light"]) .primary-login-btn:hover:not(:disabled),
+:host-context([data-theme="sepia"]) .primary-login-btn:hover:not(:disabled) {
+  background: var(--color-primary, #d4af37) !important;
+}
+:host-context([data-theme="light-gallery"]) .primary-login-btn:disabled,
+:host-context([data-theme="high-contrast-light"]) .primary-login-btn:disabled,
+:host-context([data-theme="sepia"]) .primary-login-btn:disabled {
+  opacity: 0.6;
+  background: linear-gradient(135deg, var(--color-primary, #d4af37), color-mix(in srgb, var(--color-primary, #d4af37) 80%, #000)) !important;
+  color: #0b1120 !important;
 }
 
 .guest-login-divider {
@@ -206,5 +348,20 @@
   color: var(--text-muted);
   font-size: 0.78rem;
   text-align: center;
+}
+
+/* Pantallas bajas (laptops de 768px): la tarjeta se compacta para seguir cabiendo sin scroll. */
+@media (max-height: 860px) {
+  .auth-wrapper { padding: 10px 16px; }
+  .login-box { padding: 24px 30px; }
+  .login-box h2 { font-size: 1.7rem; }
+  .subtitle { margin-bottom: 18px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { margin-bottom: 6px; }
+  .forgot-password-container { margin-bottom: 14px; }
+  .guest-login-divider { margin: 12px 0 10px; }
+  .test-login-btn { padding: 9px 20px; }
+  .footer-link { margin-top: 16px; }
+  .register-cta { margin-top: 12px; gap: 4px 10px; }
 }
 
